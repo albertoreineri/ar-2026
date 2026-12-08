@@ -271,12 +271,14 @@ function schermataFine(titolo, sotto, bottoni) {
 }
 
 function sconfitta() {
+    gtag('event', 'bastione_partita_persa', { livello: partita.id, nome_livello: partita.nome, modo: partita.modo, ondate_superate: Math.max(0, ondata - 1) });
     schermataFine('La fortezza è caduta', `Hai resistito a ${Math.max(0, ondata - 1)} ondate`, [['Riprova', () => location.reload()], ['Menu', () => location.href = location.pathname]]);
 }
 
 function vittoria() {
     const prossimo = LIVELLI.find(l => l.id === partita.id + 1);
     sbloccaLivello(partita.id + 1);
+    gtag('event', 'bastione_livello_completato', { livello: partita.id, nome_livello: partita.nome, modo: partita.modo });
     schermataFine('🏆 Livello superato!', partita.modo === 'assedio' ? `${partita.nome}: il castello nemico è caduto` : `${partita.nome}: hai respinto tutte le ${partita.ondateVittoria} ondate`,
         [...(prossimo ? [['Livello successivo', () => location.href = `?livello=${prossimo.id}`]] : []), ['Rigioca', () => location.reload()], ['Menu', () => location.href = location.pathname]]);
 }
